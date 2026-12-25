@@ -1,34 +1,48 @@
 # Mini SIEM – Log Monitoring and Threat Detection
 
 ## 1. Project Overview
-Mini SIEM is a simple cybersecurity project that monitors authentication logs, detects suspicious login activities, and displays security alerts through a Streamlit dashboard.
 
-## 2. Project Objective
-The main objective is to identify suspicious login patterns, especially repeated failed login attempts from the same IP address.
+Mini SIEM is a Python-based cybersecurity project designed to monitor authentication logs and detect suspicious login activities.
+
+It identifies repeated failed login attempts from the same IP address and generates security alerts. These alerts are displayed through a Streamlit dashboard.
+
+## 2. Project Objectives
+
+- Monitor authentication logs.
+- Identify repeated failed login attempts.
+- Detect suspicious IP addresses.
+- Generate security alerts.
+- Visualize security information through a dashboard.
 
 ## 3. Technologies Used
+
 - Python
-- Streamlit
 - SQLite
+- Streamlit
 - Pandas
 - Arch Linux
+- Git and GitHub
 
-## 4. Project Features
-- Reads authentication log files.
+## 4. Key Features
+
+- Reads sample authentication log files.
 - Extracts timestamps, usernames, IP addresses, and login status.
 - Detects repeated failed login attempts.
-- Generates HIGH severity alerts for suspicious activity.
-- Stores alerts in an SQLite database.
+- Generates HIGH severity alerts for suspicious login patterns.
+- Stores alert information in an SQLite database.
 - Displays security information using a Streamlit dashboard.
-- Shows alerts by IP address using a bar chart.
-- Displays severity summary.
+- Provides an IP-based bar chart and severity summary.
 
 ## 5. Detection Logic
-The project checks authentication logs for repeated failed login attempts.
+
+The system analyzes authentication logs and checks for repeated failed login attempts.
 
 **Detection Rule:** If an IP address generates 4 or more failed login attempts within 60 seconds, the system generates a HIGH severity alert.
 
+This alert indicates suspicious activity and does not necessarily confirm an actual cyberattack.
+
 ## 6. Project Structure
+
 ```text
 Mini-SIEM/
 ├── database/
@@ -37,34 +51,65 @@ Mini-SIEM/
 │   └── auth.log
 ├── screenshots/
 ├── src/
-│   ├── log_analyzer.py
-│   └── dashboard.py
-├── README.md
-└── .venv/
+│   ├── dashboard.py
+│   └── log_analyser.py
+├── .gitignore
+└── README.md
 ```
 
 ## 7. How to Run the Project
 
-Activate the virtual environment:
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/akilanshanmugam447-stack/Mini-SIEM.git
+cd Mini-SIEM
+```
+
+### Step 2: Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+### Step 3: Activate the Environment
+
+**Windows:**
+
+```bash
+.venv\Scripts\activate
+```
+
+**Linux:**
 
 ```bash
 source .venv/bin/activate
 ```
 
-Run the log analyzer:
+### Step 4: Install Dependencies
 
 ```bash
-python src/log_analyzer.py
+pip install streamlit pandas
 ```
 
-Run the dashboard:
+### Step 5: Run the Log Analyzer
+
+```bash
+python src/log_analyser.py
+```
+
+### Step 6: Start the Dashboard
 
 ```bash
 streamlit run src/dashboard.py
 ```
 
-## 8. Dashboard Information
+Open the local URL displayed in the terminal to view the dashboard.
+
+## 8. Dashboard Components
+
 The dashboard displays:
+
 - Total Alerts
 - Suspicious IPs
 - Failed Attempts
@@ -72,19 +117,27 @@ The dashboard displays:
 - Alerts by IP Bar Chart
 - Severity Summary
 
-## 9. Learning Outcomes
+## 9. Project Limitations
+
+- Uses sample authentication logs for testing.
+- Detection rules are basic and illustrative.
+- Generated alerts require human investigation.
+- Does not automatically block suspicious IP addresses.
+
+## 10. Learning Outcomes
+
 Through this project, I learned:
+
+- Basic SIEM concepts.
 - Authentication log analysis.
-- Basic threat detection techniques.
-- Python programming for cybersecurity.
+- Python-based log parsing.
+- Suspicious login detection.
 - SQLite database operations.
-- Building dashboards using Streamlit.
-- Identifying suspicious login activities.
+- Streamlit dashboard development.
+- Git and GitHub version control.
 
-## 10. Project Limitations
-- Currently uses sample authentication log data.
-- Alerts indicate suspicious activity and do not confirm an actual attack.
-- The system does not automatically block suspicious IP addresses.
+## 11. Author
 
-## 11. Conclusion
-This Mini SIEM project demonstrates basic security log monitoring and suspicious login detection using Python, SQLite, and Streamlit.
+**Akilan**
+
+Cybersecurity Internship Project
